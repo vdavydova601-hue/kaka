@@ -1,1 +1,30 @@
+ #!/bin/bash
+
+check_unique_elements() {
+    local array=("$@")
+    local -A seen
+    
+    for element in "${array[@]}"; do
+        if [[ -n "${seen[$element]}" ]]; then
+            return 1
+        fi
+        seen["$element"]=1
+    done
+    
+    return 0
+}
+
+if [ $# -eq 0 ]; then
+    echo "Ошибка: Не переданы элементы массива"
+    echo "Использование: $0 элемент1 элемент2 элемент3 ..."
+    exit 1
+fi
+
+input_array=("$@")
+
+if check_unique_elements "${input_array[@]}"; then
+    echo "✓ Все элементы в массиве уникальны"
+else
+    echo "✗ В массиве найдены дубликаты"
+fi
 
